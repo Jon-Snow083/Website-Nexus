@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HTML Audio and Video Tags Demo</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(180deg, #eef4ff, #f8fbff);
+            color: #1f2937;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            display: grid;
+            gap: 18px;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #dbe4f0;
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 10px 24px rgba(12, 40, 85, 0.08);
+        }
+
+        h1 {
+            color: #0f3d8a;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            color: #1e3a8a;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        p {
+            color: #4b5563;
+            margin-bottom: 12px;
+        }
+
+        .media-box {
+            border: 1px solid #d6e0ef;
+            border-radius: 10px;
+            padding: 12px;
+            background: #f9fbff;
+            margin-bottom: 12px;
+        }
+
+        audio,
+        video {
+            width: 100%;
+            border-radius: 8px;
+            background: #0f172a;
+            outline: none;
+        }
+
+        .code {
+            margin-top: 8px;
+            background: #eef4ff;
+            border: 1px solid #d9e6fb;
+            border-radius: 8px;
+            padding: 10px;
+            font-family: Consolas, monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            color: #163b7a;
+        }
+
+        .note {
+            border-left: 4px solid #2563eb;
+            padding-left: 10px;
+            color: #334155;
+            font-size: 0.92rem;
+        }
+
+        @media (max-width: 720px) {
+            body {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <section class="card">
+            <h1>HTML Audio and Video Tags</h1>
+            <p>This page demonstrates how to use <code>&lt;audio&gt;</code> and <code>&lt;video&gt;</code> with proper CSS.</p>
+        </section>
+
+        <section class="card">
+            <h2>1) Audio Tag Example</h2>
+            <div class="media-box">
+                <audio controls>
+                    <source src="sample-audio.mp3" type="audio/mpeg" />
+                    <source src="sample-audio.ogg" type="audio/ogg" />
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+            <div class="code">&lt;audio controls&gt;
+    &lt;source src="sample-audio.mp3" type="audio/mpeg"&gt;
+    &lt;source src="sample-audio.ogg" type="audio/ogg"&gt;
+    Your browser does not support the audio element.
+&lt;/audio&gt;</div>
+        </section>
+
+        <section class="card">
+            <h2>2) Video Tag Example</h2>
+            <div class="media-box">
+                <video controls poster="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80">
+                    <source src="sample-video.mp4" type="video/mp4" />
+                    <source src="sample-video.webm" type="video/webm" />
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <div class="code">&lt;video controls poster="thumbnail.jpg"&gt;
+    &lt;source src="sample-video.mp4" type="video/mp4"&gt;
+    &lt;source src="sample-video.webm" type="video/webm"&gt;
+    Your browser does not support the video tag.
+&lt;/video&gt;</div>
+        </section>
+
+        <section class="card">
+            <h2>3) Common Attributes</h2>
+            <p><strong>controls</strong>, <strong>autoplay</strong>, <strong>muted</strong>, <strong>loop</strong>, <strong>preload</strong>, <strong>poster</strong> (video only).</p>
+            <div class="code">&lt;audio controls autoplay muted loop&gt;&lt;/audio&gt;
+&lt;video controls autoplay muted loop poster="thumb.jpg"&gt;&lt;/video&gt;</div>
+            <p class="note">Tip: Modern browsers usually require <strong>muted</strong> when using autoplay.</p>
+        </section>
+    </main>
+</body>
+</html>

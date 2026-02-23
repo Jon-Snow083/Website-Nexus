@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS | Next-Gen Gaming Tech</title>
+    <style>
+       
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-panel: #161616;
+            --primary: #00ff9d; 
+            --secondary: #9d00ff; 
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+        }
+
+        nav {
+            background-color: rgba(22, 22, 22, 0.95);
+            border-bottom: 2px solid var(--primary);
+            padding: 1.25rem 2.5rem;
+            min-height: 92px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            border-radius: 50%;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+            transition: 0.3s ease;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links li a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.2rem;
+            padding: 10px 4px;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links li a:hover, .nav-links li a.active {
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(0, 255, 157, 0.5);
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.8rem;
+            position: absolute;
+            top: -10px;
+            right: -10px;
+        }
+
+        .page-section {
+            display: none;
+            padding: 2rem;
+            min-height: 80vh;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page-section.active {
+            display: block; 
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .about-layout {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 30px;
+            align-items: stretch;
+        }
+
+        .about-copy {
+            max-width: 100%;
+            line-height: 2.02;
+            background: #111;
+            border: 1px solid #3a3a3a;
+            border-radius: 10px;
+            padding: 30px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #f8f8f8;
+            letter-spacing: 0.2px;
+            text-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
+            box-shadow: inset 0 0 0 1px rgba(0, 255, 157, 0.15);
+        }
+
+        .about-copy::first-line {
+            font-size: 1.38rem;
+            font-weight: 800;
+            font-style: italic;
+            color: #ffffff;
+        }
+
+        #about h2 {
+            font-size: 2.85rem;
+            margin-bottom: 14px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: #ffffff;
+            text-transform: uppercase;
+            text-shadow: 0 0 16px rgba(0, 255, 157, 0.35);
+        }
+
+        .about-media-column {
+            display: grid;
+            grid-template-rows: 1fr 0.8fr;
+            gap: 16px;
+            min-height: 420px;
+        }
+
+        .about-image-panel {
+            min-height: 420px;
+            border: 1px solid #333;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #0f0f0f;
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.1);
+            display: flex;
+        }
+
+        .about-image-panel img {
+            width: 100%;
+            height: 100%;
+            min-height: 420px;
+            display: block;
+            object-fit: cover;
+            transition: opacity 0.35s ease;
+        }
+
+        .about-image-panel.secondary {
+            min-height: 280px;
+        }
+
+        .about-image-panel.secondary img {
+            min-height: 280px;
+        }
+
+        @media (max-width: 900px) {
+            .about-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .about-media-column {
+                min-height: auto;
+            }
+        }
+
+
+        .hero {
+            text-align: center;
+            padding: 4rem 1rem;
+            background: radial-gradient(circle at center, #222 0%, #0a0a0a 70%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero span { color: var(--primary); }
+
+        #home {
+            border: 1px solid #2e2e2e;
+            border-radius: 18px;
+            background:
+                radial-gradient(circle at 8% 6%, rgba(0, 255, 157, 0.16), transparent 34%),
+                radial-gradient(circle at 92% 8%, rgba(157, 0, 255, 0.18), transparent 36%),
+                linear-gradient(180deg, #121212 0%, #0a0a0a 100%);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+            overflow: hidden;
+        }
+
+        #home .hero {
+            position: relative;
+            border-radius: 14px;
+            background:
+                radial-gradient(circle at 20% 10%, rgba(0, 255, 157, 0.22), transparent 35%),
+                radial-gradient(circle at 80% 0%, rgba(66, 133, 244, 0.22), transparent 33%),
+                linear-gradient(180deg, #171717 0%, #101010 100%);
+            padding: 4.6rem 1.2rem 3.2rem;
+        }
+
+        #home .hero h1 {
+            font-size: 4rem;
+            letter-spacing: 1px;
+            text-shadow: 0 0 18px rgba(0, 255, 157, 0.3);
+        }
+
+        #home .hero p {
+            font-size: 1.2rem;
+            color: #d8d8d8;
+            margin-top: 12px;
+        }
+
+        .home-status {
+            margin: 18px auto 0;
+            width: fit-content;
+            border: 1px solid #3a3a3a;
+            border-radius: 999px;
+            padding: 8px 14px;
+            color: #dcdcdc;
+            font-size: 0.95rem;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .home-stats {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .home-stat {
+            border: 1px solid #343434;
+            border-radius: 12px;
+            background: linear-gradient(180deg, #1a1a1a 0%, #121212 100%);
+            padding: 14px;
+            text-align: center;
+        }
+
+        .home-stat-value {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .home-stat-label {
+            font-size: 0.9rem;
+            color: #bababa;
+            margin-top: 4px;
+        }
+
+        .home-grid {
+            margin-top: 22px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 16px;
+        }
+
+        .home-feature-panel,
+        .home-side-panel {
+            border: 1px solid #343434;
+            border-radius: 12px;
+            background: linear-gradient(180deg, #171717 0%, #111111 100%);
+            padding: 14px;
+        }
+
+        .home-feature-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .home-feature {
+            border: 1px solid #303030;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 10px;
+        }
+
+        .home-feature h4 {
+            color: #ffffff;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .home-feature p {
+            color: #b8b8b8;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .home-side-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+
+        .home-side-list {
+            margin-top: 10px;
+            display: grid;
+            gap: 8px;
+        }
+
+        .home-side-item {
+            border: 1px solid #303030;
+            border-radius: 10px;
+            padding: 9px 10px;
+            color: #cdcdcd;
+            font-size: 0.92rem;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .home-image-strip {
+            margin-top: 16px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .home-image-strip img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid #343434;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+            color: #000;
+            box-shadow: 0 0 20px var(--primary);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .products-header {
+            margin-top: 10px;
+            color: #d0d0d0;
+            font-size: 1.04rem;
+            max-width: 760px;
+            letter-spacing: 0.2px;
+        }
+
+        #products {
+            position: relative;
+            border: 1px solid #2c2c2c;
+            border-radius: 16px;
+            background:
+                radial-gradient(circle at 8% 12%, rgba(0, 255, 157, 0.12), transparent 40%),
+                radial-gradient(circle at 92% 0%, rgba(157, 0, 255, 0.14), transparent 35%),
+                linear-gradient(180deg, #121212 0%, #0d0d0d 100%);
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+        }
+
+        #products h2 {
+            font-size: 2.45rem;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            text-shadow: 0 0 16px rgba(0, 255, 157, 0.25);
+            text-align: center;
+        }
+
+        #products::after {
+            content: "";
+            display: block;
+            width: 180px;
+            height: 3px;
+            margin-top: 14px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--primary), rgba(157, 0, 255, 0.75));
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .products-catalog {
+            margin-top: 1.25rem;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .products-topbar {
+            margin-top: 14px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .products-chip {
+            border: 1px solid #3a3a3a;
+            background: rgba(255, 255, 255, 0.03);
+            color: #dcdcdc;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .products-catalog .product-card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background:
+                linear-gradient(160deg, rgba(255, 255, 255, 0.02), transparent 35%),
+                linear-gradient(180deg, #191919 0%, #111111 100%);
+            border-radius: 12px;
+        }
+
+        .products-catalog .btn {
+            margin-top: auto;
+        }
+
+        .products-catalog .product-card:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 12px 24px rgba(0, 255, 157, 0.14);
+        }
+
+        #locations {
+            position: relative;
+            min-height: 82vh;
+            border: 1px solid #2e2e2e;
+            border-radius: 16px;
+            background:
+                radial-gradient(circle at 12% 0%, rgba(0, 255, 157, 0.18), transparent 32%),
+                radial-gradient(circle at 90% 16%, rgba(66, 133, 244, 0.18), transparent 38%),
+                linear-gradient(180deg, #121212 0%, #0a0a0a 100%);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+            overflow: hidden;
+        }
+
+        #locations h2 {
+            font-size: 2.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 18px rgba(0, 255, 157, 0.32);
+            text-align: center;
+        }
+
+        #locations .products-header {
+            color: #dadada;
+            font-size: 1.25rem;
+            margin-top: 8px;
+            margin-bottom: 10px;
+            text-align: center;
+            max-width: none;
+        }
+
+        .locations-topbar {
+            margin-top: 14px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .location-chip {
+            border: 1px solid #3a3a3a;
+            background: rgba(255, 255, 255, 0.03);
+            color: #dfdfdf;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 700;
+        }
+
+        .locations-grid {
+            margin-top: 1.6rem;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .location-card {
+            position: relative;
+            background:
+                linear-gradient(160deg, rgba(255, 255, 255, 0.02), transparent 35%),
+                linear-gradient(180deg, #1a1a1a 0%, #111111 100%);
+            border: 1px solid #343434;
+            border-radius: 14px;
+            padding: 1.2rem;
+            min-height: 260px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+            text-align: center;
+            align-items: center;
+        }
+
+        .location-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), #4285f4);
+            opacity: 0.85;
+        }
+
+        .location-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(0, 255, 157, 0.14);
+        }
+
+        .location-title {
+            font-size: 1.45rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: 0.3px;
+        }
+
+        .location-meta {
+            color: #c4c4c4;
+            font-size: 1.08rem;
+            line-height: 1.75;
+        }
+
+        .location-status {
+            margin-bottom: 10px;
+            display: inline-block;
+            color: #042d17;
+            background: #4cffaa;
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+        }
+
+        .map-link {
+            margin-top: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 800;
+            font-size: 1.06rem;
+            padding: 10px 12px;
+            border: 1px solid #3d3d3d;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.02);
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .map-pin {
+            width: 32px;
+            height: 32px;
+            flex-shrink: 0;
+            filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.15));
+        }
+
+        .map-link:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+            background: rgba(0, 255, 157, 0.06);
+        }
+
+        .location-card:hover .map-pin {
+            transform: scale(1.08);
+        }
+
+        #contact {
+            position: relative;
+            border: 1px solid #2f2f2f;
+            border-radius: 16px;
+            min-height: 88vh;
+            background:
+                radial-gradient(circle at 10% 10%, rgba(0, 255, 157, 0.15), transparent 38%),
+                radial-gradient(circle at 90% 0%, rgba(157, 0, 255, 0.14), transparent 34%),
+                linear-gradient(180deg, #121212 0%, #0c0c0c 100%);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+        }
+
+        #contact h2 {
+            font-size: 2.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 16px rgba(0, 255, 157, 0.3);
+            text-align: center;
+        }
+
+        .contact-layout {
+            margin-top: 1.3rem;
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 20px;
+            align-items: stretch;
+            min-height: 62vh;
+        }
+
+        .contact-panel {
+            border: 1px solid #343434;
+            border-radius: 12px;
+            padding: 1.1rem;
+            background: linear-gradient(180deg, #171717 0%, #111111 100%);
+            height: 100%;
+        }
+
+        .contact-intro {
+            color: #d2d2d2;
+            font-size: 1.14rem;
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+
+        .contact-method {
+            border: 1px solid #2f2f2f;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .contact-method strong {
+            display: block;
+            font-size: 1.02rem;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .contact-method span {
+            color: #c0c0c0;
+            font-size: 0.98rem;
+        }
+
+        .contact-form {
+            border: 1px solid #343434;
+            border-radius: 12px;
+            padding: 1.1rem;
+            background: linear-gradient(180deg, #171717 0%, #111111 100%);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-form .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .contact-form label {
+            display: block;
+            margin-bottom: 6px;
+            color: #e2e2e2;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            padding: 13px 13px;
+            background: #1f1f1f;
+            border: 1px solid #3b3b3b;
+            color: #fff;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            outline: none;
+            font-size: 1.02rem;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus,
+        .contact-form select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 255, 157, 0.12);
+        }
+
+        .contact-note {
+            color: #9f9f9f;
+            font-size: 0.95rem;
+            margin-top: 8px;
+        }
+
+        .contact-form .btn {
+            margin-top: auto;
+        }
+
+        .contact-form .radio-group {
+            margin-bottom: 10px;
+        }
+
+        .contact-form .radio-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .contact-form .radio-options label {
+            margin: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            color: #d9d9d9;
+            border: 1px solid #3b3b3b;
+            border-radius: 999px;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.02);
+            cursor: pointer;
+        }
+
+        .contact-form .radio-options input[type="radio"] {
+            margin: 0;
+            width: auto;
+            transform: scale(1.05);
+            accent-color: var(--primary);
+        }
+
+        #cart {
+            border: 1px solid #2f2f2f;
+            border-radius: 16px;
+            background:
+                radial-gradient(circle at 10% 0%, rgba(0, 255, 157, 0.12), transparent 35%),
+                linear-gradient(180deg, #121212 0%, #0e0e0e 100%);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        #cart h2 {
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            text-shadow: 0 0 14px rgba(0, 255, 157, 0.25);
+        }
+
+        .cart-layout {
+            margin-top: 1rem;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 18px;
+        }
+
+        .cart-items,
+        .cart-summary {
+            border: 1px solid #343434;
+            border-radius: 12px;
+            background: linear-gradient(180deg, #181818 0%, #111111 100%);
+            padding: 1rem;
+        }
+
+        .cart-line {
+            display: grid;
+            grid-template-columns: 70px 1fr auto;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #2b2b2b;
+        }
+
+        .cart-line:last-child {
+            border-bottom: 0;
+        }
+
+        .cart-thumb {
+            width: 70px;
+            height: 54px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #353535;
+        }
+
+        .cart-line h4 {
+            font-size: 1rem;
+            margin-bottom: 3px;
+        }
+
+        .cart-line span {
+            color: #bdbdbd;
+            font-size: 0.88rem;
+        }
+
+        .cart-price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            color: #cdcdcd;
+        }
+
+        .summary-row.total {
+            margin-top: 14px;
+            padding-top: 10px;
+            border-top: 1px solid #303030;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .cart-note {
+            font-size: 0.88rem;
+            color: #a4a4a4;
+            margin-top: 10px;
+        }
+
+        #login {
+            border: 1px solid #2f2f2f;
+            border-radius: 16px;
+            background:
+                radial-gradient(circle at 88% 4%, rgba(157, 0, 255, 0.18), transparent 34%),
+                radial-gradient(circle at 10% 16%, rgba(0, 255, 157, 0.12), transparent 34%),
+                linear-gradient(180deg, #121212 0%, #0c0c0c 100%);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+        }
+
+        .login-shell {
+            max-width: 520px;
+            margin: 26px auto;
+            border: 1px solid #363636;
+            border-radius: 14px;
+            background: linear-gradient(180deg, #171717 0%, #101010 100%);
+            padding: 1.3rem;
+        }
+
+        .login-shell h2 {
+            font-size: 2.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 8px;
+            text-shadow: 0 0 14px rgba(0, 255, 157, 0.24);
+        }
+
+        .login-sub {
+            color: #c8c8c8;
+            margin-bottom: 14px;
+            font-size: 1.02rem;
+        }
+
+        .login-shell label {
+            display: block;
+            margin-bottom: 6px;
+            color: #e2e2e2;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .login-shell input[type="text"],
+        .login-shell input[type="password"] {
+            width: 100%;
+            padding: 12px 12px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border: 1px solid #3a3a3a;
+            background: #1f1f1f;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .login-shell input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 255, 157, 0.12);
+        }
+
+        .login-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 6px 0 14px;
+            color: #b6b6b6;
+            font-size: 0.9rem;
+        }
+
+        .login-row a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .login-row a:hover {
+            text-decoration: underline;
+        }
+
+        .section-footer {
+            margin-top: 24px;
+            border-top: 1px solid #2f2f2f;
+            padding-top: 12px;
+            text-align: center;
+            color: #9f9f9f;
+            font-size: 0.85rem;
+            letter-spacing: 0.2px;
+        }
+
+        @media (max-width: 1024px) {
+            #home .hero h1 {
+                font-size: 3.3rem;
+            }
+
+            .home-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .home-feature-list {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .products-catalog {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .locations-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 680px) {
+            #home .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .home-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .home-feature-list {
+                grid-template-columns: 1fr;
+            }
+
+            .home-image-strip {
+                grid-template-columns: 1fr;
+            }
+
+            .products-catalog {
+                grid-template-columns: 1fr;
+            }
+
+            .locations-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .product-card {
+            background-color: var(--bg-panel);
+            padding: 1rem;
+            border: 1px solid #333;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: scale(1.03);
+            border-color: var(--secondary);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            background-color: #2a2a2a;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-chip {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            color: #0b0b0b;
+            background: var(--primary);
+            border-radius: 999px;
+            padding: 4px 10px;
+            margin-bottom: 8px;
+        }
+
+        .price {
+            color: var(--primary);
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: block;
+            margin: 10px 0;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: var(--bg-panel);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid var(--secondary);
+            width: 400px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(157, 0, 255, 0.2);
+        }
+
+        .modal-content h2 { margin-bottom: 1rem; }
+        .modal-content p { color: var(--text-muted); margin-bottom: 1.5rem; }
+
+        .form-group { margin-bottom: 1rem; }
+        
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            background: #222;
+            border: 1px solid #444;
+            color: white;
+            border-radius: 4px;
+        }
+
+        .guest-btn {
+            margin-top: 10px;
+            background: transparent;
+            border: 1px solid #555;
+            color: #aaa;
+            padding: 10px 20px;
+            cursor: pointer;
+            width: 100%;
+        }
+        
+        .guest-btn:hover { border-color: white; color: white; }
+
+        .hidden { display: none !important; }
+        
+        textarea, input[type="text"], input[type="email"] {
+            width: 100%;
+            padding: 10px;
+            background: #222;
+            border: 1px solid #444;
+            color: white;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- login poppup part -->
+    <div id="loginModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Welcome, Traveler.</h2>
+            <p>Log in to access exclusive deals and sync your loadout.</p>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <input type="text" placeholder="Username / Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn" style="width:100%">Login</button>
+            </form>
+            <button class="guest-btn" onclick="continueAsGuest()">Continue as Guest</button>
+        </div>
+    </div>
+
+    <!-- top navgation bar -->
+    <nav>
+        <div class="logo">
+            <img src="logo.png" alt="Nexus logo">
+            <span>NEXUS</span>
+        </div>
+        <ul class="nav-links">
+            <li><a onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+            <li><a onclick="showPage('products')" id="nav-products">Products</a></li>
+            <li><a onclick="showPage('about')" id="nav-about">About</a></li>
+            <li><a onclick="showPage('locations')" id="nav-locations">Locations</a></li>
+            <li><a onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+        </ul>
+        <ul class="nav-links">
+            <li><a onclick="showPage('login')" id="nav-login">Login</a></li>
+            <li><a onclick="showPage('cart')" class="cart-icon">Cart <span class="cart-count">0</span></a></li>
+        </ul>
+    </nav>
+
+    <!-- home page contant -->
+    <section id="home" class="page-section active">
+        <div class="hero">
+            <h1>LEVEL UP YOUR <br><span>REALITY</span></h1>
+            <p>Premium gaming hardware for the next generation with elite-level tuning.</p>
+            <button class="btn" onclick="showPage('products')">Shop Now</button>
+            <div class="home-status">System Pulse: <strong id="home-status-text">Calibrating Match Loadouts...</strong></div>
+            <div class="home-stats">
+                <div class="home-stat">
+                    <div class="home-stat-value" id="stat-customers">0</div>
+                    <div class="home-stat-label">Happy Players</div>
+                </div>
+                <div class="home-stat">
+                    <div class="home-stat-value" id="stat-delivery">0%</div>
+                    <div class="home-stat-label">On-Time Delivery</div>
+                </div>
+                <div class="home-stat">
+                    <div class="home-stat-value" id="stat-products">0</div>
+                    <div class="home-stat-label">Performance SKUs</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="home-grid">
+            <div class="home-feature-panel">
+                <h3>Why Players Pick Nexus</h3>
+                <div class="home-feature-list">
+                    <div class="home-feature">
+                        <h4>Zero-Lag Tuning</h4>
+                        <p>Every build is stress-tested for competitive frame stability.</p>
+                    </div>
+                    <div class="home-feature">
+                        <h4>Thermal Control</h4>
+                        <p>Optimized airflow and cooling profiles for long sessions.</p>
+                    </div>
+                    <div class="home-feature">
+                        <h4>Upgrade Paths</h4>
+                        <p>Modular specs so your setup scales without full rebuilds.</p>
+                    </div>
+                    <div class="home-feature">
+                        <h4>Fast Service</h4>
+                        <p>Dedicated support coverage with rapid diagnostics response.</p>
+                    </div>
+                </div>
+                <div class="home-image-strip">
+                    <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=900&q=80" alt="RGB gaming setup">
+                    <img src="https://images.unsplash.com/photo-1593640495253-23196b27a87f?auto=format&fit=crop&w=900&q=80" alt="Gaming monitor setup">
+                    <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=80" alt="Gaming desk peripherals">
+                </div>
+            </div>
+            <div class="home-side-panel">
+                <div class="home-side-title">Live Highlights</div>
+                <div class="home-side-list">
+                    <div class="home-side-item">New Drop: Nexus RTX X90 Batch Live</div>
+                    <div class="home-side-item">Custom Build Queue: 18 Systems In Progress</div>
+                    <div class="home-side-item">Top Rated Gear: Phantom Mouse, Titan Chair</div>
+                    <div class="home-side-item">Coverage: Nepal-wide dispatch in major cities</div>
+                </div>
+                <button class="btn" style="width:100%; margin-top: 16px;" onclick="showPage('locations')">Find Nearest Hub</button>
+            </div>
+        </div>
+        <div class="section-footer">Copyright © Nexus Company Ltd. | Copyright © Arpit Mishra 2026</div>
+    </section>
+
+    <!-- prodcuts section -->
+    <section id="products" class="page-section">
+        <h2>Hardware Loadout</h2>
+        <p class="products-header">Full Nexus catalog with premium gaming hardware.</p>
+        <div class="products-topbar">
+            <span class="products-chip">9 Curated Products</span>
+            <span class="products-chip">Fast Delivery</span>
+            <span class="products-chip">Verified Performance</span>
+        </div>
+        <div class="product-grid products-catalog">
+            <div class="product-card">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=900&q=80" alt="Gaming mouse"></div>
+                <span class="product-chip">PRO AIM</span>
+                <h3>Nexus Phantom Mouse</h3>
+                <span class="price">$89.99</span>
+                <p style="font-size: 0.9rem; color: #aaa;">25K DPI Optical Sensor</p>
+                <button class="btn" onclick="addToCart()">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=80" alt="Mechanical keyboard"></div>
+                <span class="product-chip">TACTILE</span>
+                <h3>Mechanical Keypad</h3>
+                <span class="price">$149.99</span>
+                <p style="font-size: 0.9rem; color: #aaa;">Tactile Blue Switches</p>
+                <button class="btn" onclick="addToCart()">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1612444530582-fc66183b16f7?auto=format&fit=crop&w=900&q=80" alt="Gaming headset"></div>
+                <span class="product-chip">AUDIO</span>
+                <h3>Void Sound System</h3>
+                <span class="price">$199.99</span>
+                <p style="font-size: 0.9rem; color: #aaa;">7.1 Surround Sound</p>
+                <button class="btn" onclick="addToCart()">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=900&q=80" alt="Curved gaming monitor"></div>
+                <span class="product-chip">ULTRA VIEW</span>
+                <h3>360Hz Curved Monitor</h3>
+                <span class="price">$499.99</span>
+                <p style="font-size: 0.9rem; color: #aaa;">1ms Response Time</p>
+                <button class="btn" onclick="addToCart()">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=900&q=80" alt="Graphics card"></div>
+                <span class="product-chip">CORE POWER</span>
+                <h3>Nexus RTX X90 GPU</h3>
+                <span class="price">$1199.99</span>
+                <p style="font-size: 0.9rem; color: #aaa;">24GB GDDR7 | Ray Tracing</p>
+                <button class="btn" onclick="addToCart()">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80" alt="Processor"></div>
+                <span class="product-chip">BOOST</span>
+                <h3>Nexus Helix CPU</h3>
+                <span class="price">$549.99</span>
+                <p style="font-size: 0.9rem; color: #aaa;">16 Cores | 5.8GHz Turbo</p>
+                <button class="btn" onclick="addToCart()">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=900&q=80" alt="Memory kit"></div>
+                <span class="product-chip">SPEED</span>
+                <h3>Nexus Hyper DDR5 Kit</h3>
+                <span class="price">$219.99</span>
+                <p style="font-size: 0.9rem; color: #aaa;">32GB 7200MHz RGB</p>
+                <button class="btn" onclick="addToCart()">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=900&q=80" alt="SSD drive"></div>
+                <span class="product-chip">LOAD FAST</span>
+                <h3>Nexus NVMe SSD 2TB</h3>
+                <span class="price">$189.99</span>
+                <p style="font-size: 0.9rem; color: #aaa;">PCIe Gen5 | 12,000MB/s</p>
+                <button class="btn" onclick="addToCart()">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=900&q=80" alt="Gaming chair"></div>
+                <span class="product-chip">COMFORT</span>
+                <h3>Nexus Titan Chair</h3>
+                <span class="price">$329.99</span>
+                <p style="font-size: 0.9rem; color: #aaa;">4D Arms | Lumbar Support</p>
+                <button class="btn" onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+        <div class="section-footer">Copyright © Nexus Company Ltd. | Copyright © Arpit Mishra 2026</div>
+    </section>
+
+    <!-- cart stuff area -->
+    <section id="cart" class="page-section">
+        <h2>Your Cart</h2>
+        <div class="cart-layout">
+            <div class="cart-items">
+                <div class="cart-line">
+                    <img class="cart-thumb" src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=300&q=80" alt="Gaming mouse">
+                    <div>
+                        <h4>Nexus Phantom Mouse</h4>
+                        <span>Qty: 1</span>
+                    </div>
+                    <div class="cart-price">$89.99</div>
+                </div>
+                <div class="cart-line">
+                    <img class="cart-thumb" src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=300&q=80" alt="Mechanical keyboard">
+                    <div>
+                        <h4>Mechanical Keypad</h4>
+                        <span>Qty: 1</span>
+                    </div>
+                    <div class="cart-price">$149.99</div>
+                </div>
+                <div class="cart-line">
+                    <img class="cart-thumb" src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=300&q=80" alt="SSD drive">
+                    <div>
+                        <h4>Nexus NVMe SSD 2TB</h4>
+                        <span>Qty: 1</span>
+                    </div>
+                    <div class="cart-price">$189.99</div>
+                </div>
+            </div>
+            <div class="cart-summary">
+                <div class="summary-row"><span>Subtotal</span><span>$429.97</span></div>
+                <div class="summary-row"><span>Shipping</span><span>$15.00</span></div>
+                <div class="summary-row"><span>Discount</span><span>-$20.00</span></div>
+                <div class="summary-row total"><span>Total</span><span>$424.97</span></div>
+                <button class="btn" style="width:100%; margin-top: 14px;">Proceed to Checkout</button>
+                <p class="cart-note">Taxes and final delivery charges are calculated at checkout.</p>
+            </div>
+        </div>
+        <div class="section-footer">Copyright © Nexus Company Ltd. | Copyright © Arpit Mishra 2026</div>
+    </section>
+
+    <!-- about us infro -->
+    <section id="about" class="page-section">
+        <h2>About Nexus</h2>
+        <div class="about-layout">
+        <p class="about-copy">
+            Founded in 2026 by Arpit Mishra, Nexus was built by gamers, for gamers. We believe that technology should disappear, leaving only the pure connection between player and game. 
+            We source the highest quality components to ensure your rig never holds you back.<br>Founded in January 2026 by Arpit Mishra, Nexus was built with one clear mission: to give gamers access to serious high-performance technology without compromise.<br>
+
+Nexus is more than just a tech company. It’s a performance-driven brand focused on delivering cutting-edge hardware, optimized systems, and premium gaming solutions designed for players who demand speed, power, and reliability. Every product and service is developed with precision, tested for performance, and refined for real-world competitive use..<br>
+
+At Nexus, we follow structured development standards and quality control procedures to ensure consistency, durability, and peak efficiency. From sourcing advanced components to system optimization and customer support, we prioritize transparency, technical excellence, and long-term value. <br>
+
+We serve competitive gamers, streamers, creators, and tech enthusiasts who expect more than average. Whether it's high-performance rigs, custom builds, upgrades, or next-gen peripherals, Nexus is committed to delivering powerful technology that keeps you ahead of the game.<br>
+
+Our philosophy is simple:<br>
+Power. Precision. Performance.<br>
+
+Nexus isn’t just about tech. It’s about building the future of gaming.
+        </p>
+        <div class="about-media-column">
+            <div class="about-image-panel">
+                <img id="about-rotating-image" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1000&q=80" alt="Nexus gaming showcase">
+            </div>
+            <div class="about-image-panel secondary">
+                <img id="about-rotating-image-photos" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1000&q=80" alt="Nexus gaming photos">
+            </div>
+        </div>
+        </div>
+        <div class="section-footer">Copyright © Nexus Company Ltd. | Copyright © Arpit Mishra 2026</div>
+    </section>
+
+    <!-- store locatons -->
+    <section id="locations" class="page-section">
+        <h2>Nexus Nepal Hubs</h2>
+        <p class="products-header">Tap the map pin to open the exact location in Google Maps.</p>
+        <div class="locations-topbar">
+            <span class="location-chip">6 Active Branches</span>
+            <span class="location-chip">Mon-Sun Support</span>
+            <span class="location-chip">Same-Day Service Slots</span>
+        </div>
+        <div class="locations-grid">
+            <div class="location-card">
+                <div>
+                    <span class="location-status">OPEN NOW</span>
+                    <div class="location-title">Kathmandu - New Road</div>
+                    <div class="location-meta">Nexus Flagship Experience Center<br>Open: 9:00 AM - 8:30 PM</div>
+                </div>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=New+Road+Kathmandu+Nepal" target="_blank" rel="noopener noreferrer">
+                    <svg class="map-pin" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#ea4335" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                        <circle cx="12" cy="9" r="4" fill="#fbbc05"/>
+                        <circle cx="12" cy="9" r="2.1" fill="#4285f4"/>
+                    </svg>
+                    Open In Google Maps
+                </a>
+            </div>
+            <div class="location-card">
+                <div>
+                    <span class="location-status">OPEN NOW</span>
+                    <div class="location-title">Lalitpur - Jawalakhel</div>
+                    <div class="location-meta">Nexus Service + Custom Build Lab<br>Open: 10:00 AM - 7:30 PM</div>
+                </div>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Jawalakhel+Lalitpur+Nepal" target="_blank" rel="noopener noreferrer">
+                    <svg class="map-pin" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#ea4335" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                        <circle cx="12" cy="9" r="4" fill="#fbbc05"/>
+                        <circle cx="12" cy="9" r="2.1" fill="#4285f4"/>
+                    </svg>
+                    Open In Google Maps
+                </a>
+            </div>
+            <div class="location-card">
+                <div>
+                    <span class="location-status">OPEN NOW</span>
+                    <div class="location-title">Pokhara - Lakeside</div>
+                    <div class="location-meta">Nexus Retail Arena<br>Open: 9:30 AM - 8:00 PM</div>
+                </div>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Lakeside+Pokhara+Nepal" target="_blank" rel="noopener noreferrer">
+                    <svg class="map-pin" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#ea4335" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                        <circle cx="12" cy="9" r="4" fill="#fbbc05"/>
+                        <circle cx="12" cy="9" r="2.1" fill="#4285f4"/>
+                    </svg>
+                    Open In Google Maps
+                </a>
+            </div>
+            <div class="location-card">
+                <div>
+                    <span class="location-status">OPEN NOW</span>
+                    <div class="location-title">Biratnagar - Main Road</div>
+                    <div class="location-meta">Nexus Eastern Hub<br>Open: 10:00 AM - 7:00 PM</div>
+                </div>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Main+Road+Biratnagar+Nepal" target="_blank" rel="noopener noreferrer">
+                    <svg class="map-pin" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#ea4335" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                        <circle cx="12" cy="9" r="4" fill="#fbbc05"/>
+                        <circle cx="12" cy="9" r="2.1" fill="#4285f4"/>
+                    </svg>
+                    Open In Google Maps
+                </a>
+            </div>
+            <div class="location-card">
+                <div>
+                    <span class="location-status">OPEN NOW</span>
+                    <div class="location-title">Butwal - Traffic Chowk</div>
+                    <div class="location-meta">Nexus South Tech Point<br>Open: 9:00 AM - 7:00 PM</div>
+                </div>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Traffic+Chowk+Butwal+Nepal" target="_blank" rel="noopener noreferrer">
+                    <svg class="map-pin" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#ea4335" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                        <circle cx="12" cy="9" r="4" fill="#fbbc05"/>
+                        <circle cx="12" cy="9" r="2.1" fill="#4285f4"/>
+                    </svg>
+                    Open In Google Maps
+                </a>
+            </div>
+            <div class="location-card">
+                <div>
+                    <span class="location-status">OPEN NOW</span>
+                    <div class="location-title">Bharatpur - Chitwan</div>
+                    <div class="location-meta">Nexus Central Plains Hub<br>Open: 9:30 AM - 7:30 PM</div>
+                </div>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Bharatpur+Chitwan+Nepal" target="_blank" rel="noopener noreferrer">
+                    <svg class="map-pin" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#ea4335" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                        <circle cx="12" cy="9" r="4" fill="#fbbc05"/>
+                        <circle cx="12" cy="9" r="2.1" fill="#4285f4"/>
+                    </svg>
+                    Open In Google Maps
+                </a>
+            </div>
+        </div>
+        <div class="section-footer">Copyright © Nexus Company Ltd. | Copyright © Arpit Mishra 2026</div>
+    </section>
+
+    <!-- contact form part -->
+    <section id="contact" class="page-section">
+        <h2>Contact Command</h2>
+        <div class="contact-layout">
+            <div class="contact-panel">
+                <p class="contact-intro">
+                    Need build guidance, warranty help, or custom rig consultation? Reach Nexus support and we respond fast with real technical assistance.
+                </p>
+                <div class="contact-method">
+                    <strong>Live Support Window</strong>
+                    <span>Every day, 9:00 AM - 9:00 PM (NPT)</span>
+                </div>
+                <div class="contact-method">
+                    <strong>Support Email</strong>
+                    <span>support@nexusgaming.tech</span>
+                </div>
+                <div class="contact-method">
+                    <strong>Direct Line</strong>
+                    <span>+977-1-555-0101</span>
+                </div>
+                <div class="contact-method">
+                    <strong>Priority Gaming RMA</strong>
+                    <span>24-48h response for registered products</span>
+                </div>
+            </div>
+            <form class="contact-form" onsubmit="handleContactSubmit(event)">
+                <div class="form-row">
+                    <div>
+                        <label for="contact-name">Full Name</label>
+                        <input id="contact-name" type="text" placeholder="Your Name" required>
+                    </div>
+                    <div>
+                        <label for="contact-email">Email Address</label>
+                        <input id="contact-email" type="email" placeholder="you@example.com" required>
+                    </div>
+                </div>
+                <label for="contact-topic">Support Topic</label>
+                <select id="contact-topic" required>
+                    <option value="">Select a topic</option>
+                    <option>Product Inquiry</option>
+                    <option>Order & Delivery</option>
+                    <option>Warranty / RMA</option>
+                    <option>Custom Build Consultation</option>
+                </select>
+                <div class="radio-group">
+                    <label>Gender</label>
+                    <div class="radio-options">
+                        <label><input type="radio" name="gender" value="male" required> Male</label>
+                        <label><input type="radio" name="gender" value="female"> Female</label>
+                        <label><input type="radio" name="gender" value="non-binary"> Non-binary</label>
+                        <label><input type="radio" name="gender" value="prefer-not"> Prefer not to say</label>
+                    </div>
+                </div>
+                <div class="radio-group">
+                    <label>Age Range</label>
+                    <div class="radio-options">
+                        <label><input type="radio" name="age_range" value="under-18" required> Under 18</label>
+                        <label><input type="radio" name="age_range" value="18-24"> 18-24</label>
+                        <label><input type="radio" name="age_range" value="25-34"> 25-34</label>
+                        <label><input type="radio" name="age_range" value="35-44"> 35-44</label>
+                        <label><input type="radio" name="age_range" value="45-plus"> 45+</label>
+                    </div>
+                </div>
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" rows="6" placeholder="Tell us what you need help with..." required></textarea>
+                <button class="btn" type="submit">Send Request</button>
+                <p class="contact-note">By submitting, you agree to receive an email response from Nexus support.</p>
+            </form>
+        </div>
+        <div class="section-footer">Copyright © Nexus Company Ltd. | Copyright © Arpit Mishra 2026</div>
+    </section>
+
+    <!-- login page form -->
+    <section id="login" class="page-section">
+        <div class="login-shell">
+            <h2>Account Login</h2>
+            <p class="login-sub">Sign in to track orders, manage your profile, and access exclusive drops.</p>
+            <form onsubmit="handlePageLogin(event)">
+                <label for="login-email">Email / Username</label>
+                <input id="login-email" type="text" placeholder="you@example.com" required>
+                <label for="login-password">Password</label>
+                <input id="login-password" type="password" placeholder="Enter password" required>
+                <div class="login-row">
+                    <label><input type="checkbox"> Remember me</label>
+                    <a href="#" onclick="alert('Password reset flow can be connected here.')">Forgot password?</a>
+                </div>
+                <button class="btn" type="submit" style="width:100%">Login</button>
+            </form>
+        </div>
+        <div class="section-footer">Copyright © Nexus Company Ltd. | Copyright © Arpit Mishra 2026</div>
+    </section>
+
+    <!-- js logic and funcitons -->
+    <script>
+
+        if(sessionStorage.getItem('nexus_modal_shown')) {
+            document.getElementById('loginModal').classList.add('hidden');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            sessionStorage.setItem('nexus_modal_shown', 'true');
+            document.getElementById('loginModal').classList.add('hidden');
+            alert("Login Successful! Welcome back.");
+        }
+
+        function continueAsGuest() {
+            sessionStorage.setItem('nexus_modal_shown', 'true');
+            document.getElementById('loginModal').classList.add('hidden');
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            alert("Request sent. Nexus support will contact you shortly.");
+            event.target.reset();
+        }
+
+        function handlePageLogin(event) {
+            event.preventDefault();
+            alert("Logged in successfully.");
+            event.target.reset();
+        }
+
+        function startHomeDynamics() {
+            const statusEl = document.getElementById("home-status-text");
+            const statusMessages = [
+                "Calibrating Match Loadouts...",
+                "Syncing Pro Gear Recommendations...",
+                "Monitoring Live Performance Benchmarks...",
+                "Dispatch Network Online Across Nepal..."
+            ];
+
+            if (statusEl) {
+                let statusIndex = 0;
+                setInterval(() => {
+                    statusIndex = (statusIndex + 1) % statusMessages.length;
+                    statusEl.textContent = statusMessages[statusIndex];
+                }, 2300);
+            }
+
+            const counters = [
+                { id: "stat-customers", target: 12500, suffix: "+" },
+                { id: "stat-delivery", target: 98, suffix: "%" },
+                { id: "stat-products", target: 320, suffix: "+" }
+            ];
+
+            counters.forEach(counter => {
+                const el = document.getElementById(counter.id);
+                if (!el) return;
+                let current = 0;
+                const increment = Math.max(1, Math.ceil(counter.target / 80));
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= counter.target) {
+                        current = counter.target;
+                        clearInterval(timer);
+                    }
+                    el.textContent = `${current}${counter.suffix}`;
+                }, 28);
+            });
+        }
+
+        function showPage(pageId) {
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => section.classList.remove('active'));
+
+            document.getElementById(pageId).classList.add('active');
+
+            const navLinks = document.querySelectorAll('.nav-links a');
+            navLinks.forEach(link => link.classList.remove('active'));
+            
+            const activeLink = document.getElementById('nav-' + pageId);
+            if(activeLink) {
+                activeLink.classList.add('active');
+            }
+
+            window.scrollTo(0, 0);
+        }
+
+        let cartItems = 0;
+        function addToCart() {
+            cartItems++;
+            document.querySelector('.cart-count').innerText = cartItems;
+        }
+
+        function makeAboutSlide(title, subtitle, accent) {
+            const svg = `
+                <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 700'>
+                    <defs>
+                        <linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'>
+                            <stop offset='0%' stop-color='#101820'/>
+                            <stop offset='100%' stop-color='#06090f'/>
+                        </linearGradient>
+                    </defs>
+                    <rect width='1200' height='700' fill='url(#bg)'/>
+                    <circle cx='980' cy='120' r='180' fill='${accent}' opacity='0.18'/>
+                    <circle cx='180' cy='620' r='240' fill='${accent}' opacity='0.1'/>
+                    <rect x='120' y='170' width='960' height='360' rx='26' fill='#0f141b' stroke='${accent}' stroke-opacity='0.5'/>
+                    <text x='170' y='290' fill='#ffffff' font-size='62' font-family='Segoe UI, Arial, sans-serif' font-weight='700'>${title}</text>
+                    <text x='170' y='365' fill='#b8c0cc' font-size='34' font-family='Segoe UI, Arial, sans-serif'>${subtitle}</text>
+                    <text x='170' y='450' fill='${accent}' font-size='28' font-family='Segoe UI, Arial, sans-serif'>Power. Precision. Performance.</text>
+                </svg>
+            `;
+            return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+        }
+
+        const aboutImages = [
+            makeAboutSlide("NEXUS PERFORMANCE LAB", "Built for competitive play.", "#00ff9d"),
+            makeAboutSlide("CUSTOM GAMING RIGS", "Tuned systems. Zero compromise.", "#00d4ff"),
+            makeAboutSlide("NEXT-GEN HARDWARE", "Designed to keep you ahead.", "#9d00ff")
+        ];
+
+        const aboutPhotoImages = [
+            "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1000&q=80"
+        ];
+
+        function startImageCarousel(imageId, images, intervalMs = 3200) {
+            const imageEl = document.getElementById(imageId);
+            if (!imageEl) return;
+
+            let idx = 0;
+            imageEl.src = images[0];
+            setInterval(() => {
+                idx = (idx + 1) % images.length;
+                imageEl.style.opacity = "0.2";
+                setTimeout(() => {
+                    imageEl.src = images[idx];
+                    imageEl.style.opacity = "1";
+                }, 180);
+            }, intervalMs);
+        }
+
+        startImageCarousel("about-rotating-image", aboutImages, 3200);
+        startImageCarousel("about-rotating-image-photos", aboutPhotoImages, 3200);
+        startHomeDynamics();
+    </script>
+</body>
+</html>
